@@ -60,12 +60,14 @@ Throughout this 14-day challenge, StudyBuddy will evolve from a simple LLM-power
 
 ## 📂 Repository Structure
 
+```text
 studybuddy-14days/
-├── data/          # Public machine learning study materials
-├── daily/         # Daily learning notes and experiments
-├── studybuddy/    # Python modules (planned)
-├── n8n/           # Exported workflows (planned)
-└── README.md
+├── data/          # Machine Learning study materials
+├── daily/         # Daily learning notes and progress
+├── studybuddy/    # Core application modules
+├── n8n/           # AI agent workflows
+└── README.md      # Project documentation
+```
 
 ## 📅 Daily Progress
 
