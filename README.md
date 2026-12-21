@@ -1,4 +1,4 @@
-# 🎓 StudyBuddy
+                                                            # 🎓 StudyBuddy
 
 ### An AI-powered learning assistant for Machine Learning
 
