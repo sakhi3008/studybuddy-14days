@@ -1,0 +1,100 @@
+# 🎓 StudyBuddy
+
+### An AI-powered learning assistant for Machine Learning
+
+*Built in public during the **14 Days of AI Agents** challenge by Indian Data Club × Codebasics.*
+
+![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-84cc16?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-In%20Progress-blue?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Machine%20Learning-orange?style=for-the-badge)
+
+## 📌 About the Project
+
+StudyBuddy is an AI-powered study assistant designed to make learning Machine Learning more interactive, structured, and accessible.
+
+It aims to help learners understand complex ML concepts, revise key topics, test their knowledge through quizzes and flashcards, and interact with their learning materials using AI.
+
+Throughout this 14-day challenge, StudyBuddy will evolve from a simple LLM-powered assistant into an intelligent AI agent equipped with conversational memory, tool calling, and Retrieval-Augmented Generation (RAG).
+
+## 🎯 Learning Scope
+
+- Machine Learning fundamentals
+- Supervised and unsupervised learning
+- Regression, classification and clustering
+- Data preprocessing and feature engineering
+- Model training and evaluation
+- Overfitting, underfitting and regularization
+- Ensemble learning
+
+## ✨ Planned Features
+
+- 📖 Concept explanations and personalized study assistance
+- 📝 Automated summaries and revision notes
+- 🃏 AI-generated flashcards
+- 🧠 Interactive quizzes and knowledge assessments
+- 💬 Conversational chatbot with memory
+- 📚 Document-based question answering using RAG
+- 🤖 AI agents with tool-calling capabilities
+
+## 🗺️ Challenge Roadmap
+
+| Phase | Days | Focus |
+|---|---|---|
+| Phase 1 | 1–3 | GenAI fundamentals, LLMs and model exploration |
+| Phase 2 | 4–7 | LangChain, prompt engineering, memory and Streamlit |
+| Phase 3 | 8–11 | Document processing, embeddings, vector databases and RAG |
+| Phase 4 | 12–14 | n8n, AI agents and NVIDIA NIM-powered RAG |
+
+## 🛠️ Planned Tech Stack
+
+| Category | Technology |
+|---|---|
+| Programming Language | Python |
+| LLMs | Groq, Gemini, Ollama |
+| AI Framework | LangChain |
+| Frontend | Streamlit |
+| Vector Database | Chroma, Qdrant / Pinecone |
+| Workflow Automation | n8n |
+| AI Inference | NVIDIA NIM |
+| Version Control | Git & GitHub |
+
+## 📂 Repository Structure
+
+studybuddy-14days/
+├── data/          # Machine Learning study materials
+├── daily/         # Daily learning notes and progress
+├── studybuddy/    # Core application modules
+├── n8n/           # AI agent workflows
+└── README.md
+
+## 📅 Daily Progress
+
+| Day | Topic | Status |
+|---|---|---|
+| [Day 01](daily/day01.md) | AI vs ML vs DL vs GenAI & AI Agents | 🔄 In Progress |
+| Day 02 | Setup & First LLM Call | ⏳ Upcoming |
+| Day 03 | Open & Closed Models | ⏳ Upcoming |
+| Day 04 | Prompt Templates & Chains | ⏳ Upcoming |
+| Day 05 | Structured Outputs, Flashcards & Quizzes | ⏳ Upcoming |
+| Day 06 | Chatbot with Memory | ⏳ Upcoming |
+| Day 07 | StudyBuddy Streamlit App | ⏳ Upcoming |
+| Day 08 | Document Loading & Summarization | ⏳ Upcoming |
+| Day 09 | Text Splitting & Embeddings | ⏳ Upcoming |
+| Day 10 | Vector Stores & Retrievers | ⏳ Upcoming |
+| Day 11 | RAG Chatbot | ⏳ Upcoming |
+| Day 12 | Introduction to n8n | ⏳ Upcoming |
+| Day 13 | Building an AI Agent | ⏳ Upcoming |
+| Day 14 | Production-Grade RAG with NVIDIA NIM | ⏳ Upcoming |
+
+## 🤝 Acknowledgements
+
+This project is part of the **14 Days of AI Agents** challenge, organized by:
+
+- [Indian Data Club](https://www.indiandataclub.com/)
+- [Codebasics](https://codebasics.io/)
+
+---
+
+**Learn. Build. Share. Repeat.**
+
+#14DaysOfAIAgents
