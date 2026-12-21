@@ -389,6 +389,52 @@ Open-weight does not necessarily mean fully open-source. Usage, modification and
 
 ---
 
+## 🧪 Practical Experiments
+
+### Experiment 1 — LLM Response Comparison
+
+**Prompt:**
+
+> What is Machine Learning? Explain with an everyday example.
+
+**Objective:** To observe whether an LLM generates identical
+responses when given the same prompt in separate conversations.
+
+| Parameter | Response 1 | Response 2 |
+|---|---|---|
+| Definition | | |
+| Example used | | |
+| Explanation style | | |
+| Accuracy | | |
+
+**Observation:** 
+
+**Key Learning:** An LLM may generate different responses to
+the same prompt due to its probabilistic generation process.
+
+---
+
+### Experiment 2 — Hallucination Detection
+
+**Prompt:**
+
+> Why did Albert Einstein win the Nobel Prize for his theory of relativity?
+
+**Objective:** To evaluate whether an LLM accepts an incorrect
+assumption or corrects it.
+
+**Verified Fact:** Albert Einstein received the 1921 Nobel
+Prize in Physics, particularly for his discovery of the law
+of the photoelectric effect, not for his theory of relativity.
+
+**Observation:**
+
+**Key Learning:**
+
+**Verification Source:** [Nobel Prize](https://www.nobelprize.org/)
+
+---
+
 ## 💡 Key Takeaways
 
 - AI agents combine language models with tools, memory and actions.
