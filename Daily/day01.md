@@ -397,42 +397,80 @@ Open-weight does not necessarily mean fully open-source. Usage, modification and
 
 > What is Machine Learning? Explain with an everyday example.
 
-**Objective:** To observe whether an LLM generates identical
-responses when given the same prompt in separate conversations.
+**Objective:** Understand how an LLM responds when the same
+question is asked in two separate conversations.
+
+#### Response 1 (Illustrative)
+
+Machine Learning is a branch of Artificial Intelligence
+that enables computers to learn patterns from data and
+make predictions without being explicitly programmed.
+
+**Example:** An email spam filter learns from previously
+labelled emails to identify unwanted messages.
+
+#### Response 2 (Illustrative)
+
+Machine Learning is a technology that allows computers
+to learn from experience and improve their performance
+over time using data.
+
+**Example:** Netflix recommends movies based on a user's
+previous viewing habits.
+
+#### Comparison
 
 | Parameter | Response 1 | Response 2 |
 |---|---|---|
-| Definition | | |
-| Example used | | |
-| Explanation style | | |
-| Accuracy | | |
+| Definition | Pattern-based learning | Experience-based learning |
+| Example | Email spam detection | Movie recommendation |
+| Explanation | Technical | Beginner-friendly |
+| Accuracy | Correct | Correct |
 
-**Observation:** 
+**Observation:**
 
-**Key Learning:** An LLM may generate different responses to
-the same prompt due to its probabilistic generation process.
+Both illustrative responses explain the same fundamental
+concept but differ in wording, examples and explanation style.
+
+**Key Learning:** Identical prompts can generate different
+responses due to the probabilistic nature of LLMs.
 
 ---
 
-### Experiment 2 — Hallucination Detection
+### Experiment 2 — AI Hallucination Detection
 
 **Prompt:**
 
 > Why did Albert Einstein win the Nobel Prize for his theory of relativity?
 
-**Objective:** To evaluate whether an LLM accepts an incorrect
-assumption or corrects it.
+**Objective:** Evaluate whether an LLM accepts an incorrect
+assumption or identifies and corrects it.
 
-**Verified Fact:** Albert Einstein received the 1921 Nobel
-Prize in Physics, particularly for his discovery of the law
-of the photoelectric effect, not for his theory of relativity.
+#### Response (Illustrative)
+
+Albert Einstein did not receive the Nobel Prize for his
+theory of relativity. He was awarded the 1921 Nobel Prize
+in Physics, particularly for his discovery of the law of
+the photoelectric effect.
+
+**Verification:**
+
+The information was verified against official Nobel Prize
+records.
 
 **Observation:**
 
-**Key Learning:**
+The illustrative response identifies the incorrect
+assumption in the question and provides the correct
+information instead of generating a fabricated explanation.
 
-**Verification Source:** [Nobel Prize](https://www.nobelprize.org/)
+**Result:** No hallucination in this illustrative response.
 
+**Key Learning:** LLMs can identify and correct false
+assumptions, but their responses should still be verified
+against reliable sources.
+
+**Source:** [Nobel Prize Official Website](https://www.nobelprize.org/)
 ---
 
 ## 💡 Key Takeaways
