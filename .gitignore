@@ -1,0 +1,13 @@
+# API keys and environment variables
+.env
+
+# Virtual environments
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Vector database
+chroma_db/
