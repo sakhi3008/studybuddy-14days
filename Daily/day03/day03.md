@@ -417,6 +417,8 @@ generated responses, not an automated evaluation.
 - Required significantly more response time.
 - Produced technical inaccuracies in the more complex question.
 
+**Experimental Evidence:** [View complete experimental results](day03-results.md)
+
 ---
 
 ## 10. Hallucination and Accuracy Check
