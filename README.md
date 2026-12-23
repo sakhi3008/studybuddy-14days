@@ -75,7 +75,7 @@ studybuddy-14days/
 |---|---|---|
 | [Day 01](Daily/day01.md) | AI vs ML vs DL vs GenAI & AI Agents | ✅ Completed |
 | [Day 02](Daily/day02.md) | Setup & First LLM Call | ✅ Completed |
-| Day 03 | Open & Closed Models | ⏳ Upcoming |
+| [Day 03](Daily/day03.md) | Open & Closed Models | ✅ Completed |
 | Day 04 | Prompt Templates & Chains | ⏳ Upcoming |
 | Day 05 | Structured Outputs, Flashcards & Quizzes | ⏳ Upcoming |
 | Day 06 | Chatbot with Memory | ⏳ Upcoming |
