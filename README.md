@@ -69,18 +69,14 @@ studybuddy-14days/
 └── README.md      # Project documentation
 ```
 
-## 📅 Daily Progress
+## 🗓️ Daily Progress
 
 | Day | Topic | Status |
 |---|---|---|
 | [Day 01](Daily/day01/day01.md) | AI vs ML vs DL vs GenAI & AI Agents | ✅ Completed |
 | [Day 02](Daily/day02/day02.md) | Setup & First LLM Call | ✅ Completed |
 | [Day 03](Daily/day03/day03.md) | Open & Closed Models | ✅ Completed |
-<<<<<<< HEAD
-| Day 04 | Prompt Templates & Chains | ⏳ Upcoming |
-=======
-|  [Day 04](Daily/day04/day04.md) | Prompt Templates & Chains | ✅ Completed |
->>>>>>> 078f0af (Day 04: Implement prompt templates and study chains with batch processing)
+| [Day 04](Daily/day04/day04.md) | Prompt Templates & Chains | ✅ Completed |
 | Day 05 | Structured Outputs, Flashcards & Quizzes | ⏳ Upcoming |
 | Day 06 | Chatbot with Memory | ⏳ Upcoming |
 | Day 07 | StudyBuddy Streamlit App | ⏳ Upcoming |
