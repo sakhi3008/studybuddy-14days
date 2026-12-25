@@ -1,7 +1,7 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from studybuddy.llm import get_llm
-
+from studybuddy.schemas import FlashcardSet, QuizSet
 
 # Initialize the language model
 llm = get_llm()
@@ -56,6 +56,59 @@ study_chain = (
     | StrOutputParser()
 )
 
+
+# Day 05 - Flashcard Generation
+
+flashcard_prompt = ChatPromptTemplate.from_messages([
+    (
+        "system",
+        "You are a Machine Learning teacher. "
+        "Generate exactly five accurate flashcards for a beginner. "
+        "Keep the questions clear and the answers concise."
+    ),
+    (
+        "human",
+        "Create five flashcards about {topic}."
+    )
+])
+
+
+def make_flashcards(topic: str) -> FlashcardSet:
+    structured_llm = llm.with_structured_output(FlashcardSet)
+
+    flashcard_chain = flashcard_prompt | structured_llm
+
+    return flashcard_chain.invoke({"topic": topic})
+
+
+# Day 05 - Quiz Generation
+
+quiz_prompt = ChatPromptTemplate.from_messages([
+    (
+        "system",
+        "You are a Machine Learning teacher. "
+        "Generate exactly three beginner-level MCQs. "
+        "Each question must have four distinct answer options "
+        "and exactly one factually correct answer. "
+        "Return the correct answer index using zero-based indexing."
+    ),
+    (
+        "human",
+        "Create a quiz about {topic}."
+    )
+])
+
+
+def make_quiz(topic: str) -> QuizSet:
+
+    structured_llm = llm.with_structured_output(
+    QuizSet,
+    method="json_schema"
+)
+
+    quiz_chain = quiz_prompt | structured_llm
+
+    return quiz_chain.invoke({"topic": topic})
 
 # ===================================
 # BATCH PROCESSING

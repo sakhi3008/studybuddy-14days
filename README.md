@@ -77,7 +77,7 @@ studybuddy-14days/
 | [Day 02](Daily/day02/day02.md) | Setup & First LLM Call | ✅ Completed |
 | [Day 03](Daily/day03/day03.md) | Open & Closed Models | ✅ Completed |
 | [Day 04](Daily/day04/day04.md) | Prompt Templates & Chains | ✅ Completed |
-| Day 05 | Structured Outputs, Flashcards & Quizzes | ⏳ Upcoming |
+| [Day 05](Daily/day05/day05.md) | Structured Outputs, Flashcards & Quizzes | ✅ Completed |
 | Day 06 | Chatbot with Memory | ⏳ Upcoming |
 | Day 07 | StudyBuddy Streamlit App | ⏳ Upcoming |
 | Day 08 | Document Loading & Summarization | ⏳ Upcoming |
