@@ -788,27 +788,6 @@ The two features are currently executed through separate terminal scripts. A uni
 
 ---
 
-## 14. Completion Checklist
-
-- [x] Understand structured and unstructured outputs.
-- [x] Learn Pydantic models and field validation.
-- [x] Implement Flashcard and FlashcardSet schemas.
-- [x] Generate five structured flashcards.
-- [x] Implement QuizQuestion and QuizSet schemas.
-- [x] Generate three structured MCQs.
-- [x] Implement correct answer index validation.
-- [x] Build an interactive terminal quiz.
-- [x] Implement score and percentage calculation.
-- [x] Identify a factual inaccuracy.
-- [x] Document the structured-output error.
-- [ ] Verify JSON Schema fix.
-- [ ] Test invalid user input.
-- [ ] Push changes to GitHub.
-- [ ] Publish daily learning post.
-- [ ] Submit Day 05 challenge.
-
----
-
 ## 15. Resources
 
 - [Pydantic Models](https://docs.pydantic.dev/latest/concepts/models/)
