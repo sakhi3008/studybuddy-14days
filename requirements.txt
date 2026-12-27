@@ -3,3 +3,4 @@ langchain-groq
 langchain-ollama
 python-dotenv
 pydantic>=2,<3
+streamlit

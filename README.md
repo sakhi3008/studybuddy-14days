@@ -79,7 +79,7 @@ studybuddy-14days/
 | [Day 04](Daily/day04/day04.md) | Prompt Templates & Chains | ✅ Completed |
 | [Day 05](Daily/day05/day05.md) | Structured Outputs, Flashcards & Quizzes | ✅ Completed |
 | [Day 06](Daily/day06/day06.md) | A Chatbot That Remembers | ✅ Completed |
-| Day 07 | StudyBuddy Streamlit App | ⏳ Upcoming |
+| [Day 07](Daily/day07/day07.md) | StudyBuddy – Streamlit Web Application | ✅ Completed |
 | Day 08 | Document Loading & Summarization | ⏳ Upcoming |
 | Day 09 | Text Splitting & Embeddings | ⏳ Upcoming |
 | Day 10 | Vector Stores & Retrievers | ⏳ Upcoming |
@@ -87,6 +87,18 @@ studybuddy-14days/
 | Day 12 | Introduction to n8n | ⏳ Upcoming |
 | Day 13 | Building an AI Agent | ⏳ Upcoming |
 | Day 14 | Production-Grade RAG with NVIDIA NIM | ⏳ Upcoming |
+
+---
+
+## 🖥️ Application Preview
+
+### 🎓 StudyBuddy v0.1
+
+![StudyBuddy Dashboard](Daily/day07/result_images/final-ui/studybuddy-dashboard.png)
+
+[View Application Screenshots and Results](Daily/day07/day07-results.md)
+
+---
 
 ## 🤝 Acknowledgements
 
@@ -96,7 +108,5 @@ This project is part of the **14 Days of AI Agents** challenge, organized by:
 - [Codebasics](https://codebasics.io/)
 
 ---
-
-**Learn. Build. Share. Repeat.**
 
 #14DaysOfAIAgents
