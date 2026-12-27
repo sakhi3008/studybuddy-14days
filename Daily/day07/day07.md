@@ -1055,7 +1055,7 @@ flowchart TD
 
 The application screenshots, feature demonstrations and UI improvements are documented separately.
 
-📸 **[View Day 07 Experimental Results](day07-results.md)**
+📸 ** [View Practical Experiments, Screenshots and Results](day07-results.md)**
 
 The results include:
 
