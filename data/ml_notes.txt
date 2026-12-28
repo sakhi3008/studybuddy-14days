@@ -1,0 +1,81 @@
+Machine Learning — Revision Notes
+
+1. Introduction to Machine Learning
+
+Machine Learning is a branch of Artificial Intelligence that
+enables computers to learn patterns from data and make
+predictions or decisions.
+
+2. Types of Machine Learning
+
+Supervised Learning
+- Learns from labelled data.
+- Includes classification and regression.
+- Examples: Spam detection and house price prediction.
+
+Unsupervised Learning
+- Identifies patterns in unlabelled data.
+- Includes clustering and dimensionality reduction.
+- Example: Customer segmentation.
+
+Reinforcement Learning
+- Learns through interactions with an environment.
+- Uses rewards and penalties to improve decisions.
+- Example: Game-playing agents.
+
+3. Training and Testing
+
+Training Data
+- Used to learn patterns and fit a model.
+
+Validation Data
+- Used to select models and tune hyperparameters.
+
+Testing Data
+- Used to evaluate final performance on unseen examples.
+
+4. Overfitting and Underfitting
+
+Overfitting
+- Performs well on training data but poorly on unseen data.
+- Can be reduced using regularization, simpler models
+  and more representative training data.
+
+Underfitting
+- Fails to capture important patterns in the data.
+- Usually performs poorly on both training and testing data.
+
+5. Model Evaluation
+
+Classification Metrics
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+
+Regression Metrics
+- Mean Absolute Error
+- Mean Squared Error
+- Root Mean Squared Error
+- R-squared
+
+6. Common Machine Learning Algorithms
+
+- Linear Regression
+- Logistic Regression
+- Decision Tree
+- Random Forest
+- K-Means Clustering
+- Support Vector Machine
+- Gradient Boosting
+
+7. Machine Learning Workflow
+
+- Define the problem.
+- Collect and understand the data.
+- Split the dataset.
+- Preprocess the data.
+- Train the model.
+- Validate and tune the model.
+- Evaluate final performance.
+- Deploy and monitor the model.

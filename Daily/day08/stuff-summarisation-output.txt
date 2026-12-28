@@ -1,0 +1,99 @@
+
+============================================================
+EXPERIMENT 1 - PDF LOADER
+============================================================
+Total Documents: 12
+
+Document Type:
+Document
+
+Metadata of First Document:
+producer: pdfTeX-1.40.27
+creator: LaTeX with hyperref
+creationdate: 2026-12-22T12:58:00+01:00
+author: Moritz Hardt and Benjamin Recht
+title: Patterns, Predictions, and Actions - Introduction
+subject: 
+keywords: 
+moddate: 2026-12-22T12:58:00+01:00
+trapped: /False
+ptex.fullbanner: This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) kpathsea version 6.4.1
+source: data/ml_introduction.pdf
+total_pages: 12
+page: 0
+page_label: 1
+
+Content Preview:
+1 Introduction “Reflections on life and death of those who in Breslau lived and died” is the title of a manuscript that Protestant pastor Caspar Neumann sent to mathematician Gottfried Wilhelm Leibniz in the late 17th century. Neumann had spent years keeping track of births and deaths in his Polish hometown now called Wrocław. Unlike sprawling cities like London or Paris, Breslau had a rather smal
+
+Total Characters:
+27009
+
+============================================================
+EXPERIMENT 2 - WEBPAGE LOADER
+============================================================
+Total Documents: 1
+
+Document Type:
+Document
+
+Metadata of First Document:
+source: https://developers.google.com/machine-learning/intro-to-ml/what-is-ml
+
+Content Preview:
+Home Products Machine Learning Foundational courses Intro to ML Send feedback What is Machine Learning? Stay organized with collections Save and categorize content based on your preferences. Page Summary outlined_flag Machine learning (ML) is a way to train software, called a model, to make predictions or generate content using data. ML systems can be categorized as supervised, unsupervised, reinf
+
+Total Characters:
+10925
+
+============================================================
+EXPERIMENT 3 - TEXT LOADER
+============================================================
+Total Documents: 1
+
+Document Type:
+Document
+
+Metadata of First Document:
+source: data/ml_notes.txt
+
+Content Preview:
+Machine Learning — Revision Notes 1. Introduction to Machine Learning Machine Learning is a branch of Artificial Intelligence that enables computers to learn patterns from data and make predictions or decisions. 2. Types of Machine Learning Supervised Learning - Learns from labelled data. - Includes classification and regression. - Examples: Spam detection and house price prediction. Unsupervised 
+
+Total Characters:
+1859
+
+============================================================
+EXPERIMENT 4 - LOAD ALL DOCUMENTS
+============================================================
+Total Documents: 13
+
+Document loading completed successfully.
+
+============================================================
+EXPERIMENT 5 - STUFF SUMMARISATION
+============================================================
+
+Source: Google - What is Machine Learning?
+Method: Stuff Summarisation
+LLM Requests: 1
+
+Generating summary...
+
+GENERATED SUMMARY
+------------------------------------------------------------
+- **Machine learning (ML)** trains a *model*—a mathematical relationship learned from data—to predict numbers, classify categories, or generate new content.  
+- **Supervised learning** uses labeled data to build models for **regression** (predicting a numeric value, e.g., rainfall amount) and **classification** (deciding a category, e.g., spam vs. not spam).  
+- **Unsupervised learning** finds hidden patterns without labels, often by **clustering** similar data points into groups that you can later name (e.g., weather patterns that reveal seasons).  
+- **Reinforcement learning** teaches a model a **policy** by rewarding or penalizing actions in an environment, enabling tasks like robot navigation or game playing.  
+- **Generative AI** learns patterns from existing data and can produce new text, images, audio, or video; it works with various input‑to‑output pairs such as text‑to‑image, image‑to‑text, or text‑to‑code.
+
+------------------------------------------------------------
+PERFORMANCE METRICS
+------------------------------------------------------------
+Original Characters : 10925
+Summary Characters  : 929
+Content Reduction   : 91.50%
+Execution Time      : 1.03 seconds
+
+Stuff summarisation completed successfully.

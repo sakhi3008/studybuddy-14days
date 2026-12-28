@@ -4,3 +4,6 @@ langchain-ollama
 python-dotenv
 pydantic>=2,<3
 streamlit
+langchain-community
+pypdf
+beautifulsoup4

@@ -11,3 +11,9 @@ __pycache__/
 
 # Vector database
 chroma_db/
+
+# Temporary document summarisation checkpoints
+.day08-cache/
+
+# Local backup of previous application versions
+untouched/

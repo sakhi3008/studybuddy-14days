@@ -80,7 +80,7 @@ studybuddy-14days/
 | [Day 05](Daily/day05/day05.md) | Structured Outputs, Flashcards & Quizzes | ✅ Completed |
 | [Day 06](Daily/day06/day06.md) | A Chatbot That Remembers | ✅ Completed |
 | [Day 07](Daily/day07/day07.md) | StudyBuddy – Streamlit Web Application | ✅ Completed |
-| Day 08 | Document Loading & Summarization | ⏳ Upcoming |
+| [Day 08](Daily/day08/day08.md) | Document Loading & Summarization | ✅ Completed |
 | Day 09 | Text Splitting & Embeddings | ⏳ Upcoming |
 | Day 10 | Vector Stores & Retrievers | ⏳ Upcoming |
 | Day 11 | RAG Chatbot | ⏳ Upcoming |

@@ -1,3 +1,12 @@
+import hashlib
+import re
+import time
+from io import BytesIO
+from pathlib import Path
+
+from pypdf import PdfReader
+from studybuddy.llm import get_llm
+from studybuddy.chains import summarise_prompt
 import streamlit as st
 
 from studybuddy.chat import chat, initialize_history
@@ -233,6 +242,161 @@ if "quiz_answers" not in st.session_state:
 if "quiz_attempt" not in st.session_state:
     st.session_state.quiz_attempt = 0
 
+# Day 08: keep document processing separate from the chat and quiz.
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
+
+class NotesError(Exception):
+    """A message that is safe to show in the app."""
+
+
+def extract_notes(name, raw):
+    if name.lower().endswith(".pdf"):
+        reader = PdfReader(BytesIO(raw))
+        if reader.is_encrypted:
+            raise NotesError("Please choose an unlocked PDF.")
+        pages = [(p.extract_text() or "").strip() for p in reader.pages]
+    else:
+        pages = [raw.decode("utf-8-sig").strip()]
+    if not any(pages):
+        raise NotesError("No readable text found. Scanned PDFs may need OCR.")
+    return pages
+
+
+def five_points(text):
+    # Use the same prompt as summarise_chain, retaining the model metadata
+    # that StrOutputParser normally discards.
+    model = get_llm(temperature=0, max_tokens=4096)
+    prompt = summarise_prompt.invoke({"text": text})
+    for attempt in range(2):
+        if attempt:
+            time.sleep(2)
+        reply = model.invoke(prompt)
+        meta = reply.response_metadata or {}
+        reason = meta.get("finish_reason") or meta.get("done_reason")
+        body = reply.content if isinstance(reply.content, str) else ""
+        points = re.split(r"(?m)^\s*(?:[-*•]|\d+[.)])\s+", body.strip())
+        if (reason in ("stop", None) and len(points) == 6
+                and not points[0].strip() and all(p.strip() for p in points[1:])):
+            return "\n".join("- " + " ".join(p.split()) for p in points[1:])
+    raise NotesError("The model returned an incomplete summary twice. Try again.")
+
+
+def generate_notes(pages, method, key):
+    state = st.session_state
+    if state.notes_work.get("key") != key:
+        state.notes_work = {"key": key, "pages": {}}
+    saved = state.notes_work["pages"]
+    readable = [(i, p) for i, p in enumerate(pages, 1) if p]
+    start = time.perf_counter()
+    reused = len(saved)
+    if method == "Stuff":
+        result = five_points("\n\n".join(p for _, p in readable))
+    else:
+        progress = st.progress(0)
+        for count, (i, page) in enumerate(readable, 1):
+            if i not in saved:
+                progress.progress((count-1)/len(readable), text=f"Reading page {i} of {len(pages)}")
+                saved[i] = five_points(page)
+                time.sleep(2)
+            progress.progress(count/len(readable))
+        progress.progress(1.0, text="Combining page summaries…")
+        result = five_points("\n\n".join(saved[i] for i, _ in readable))
+        progress.empty()
+    size = sum(len(p) for _, p in readable)
+    return dict(text=result, size=size, seconds=time.perf_counter()-start,
+                reused=reused, key=key)
+
+
+def open_notes():
+    for field in ("explanation", "flashcards", "quiz", "quiz_answers"):
+        st.session_state[field] = None
+    st.session_state.notes_open = True
+
+
+def notes_panel():
+    state = st.session_state
+    st.subheader("📄 Summarise My Notes")
+    st.caption("Choose a study file or upload a PDF or UTF-8 text file. No topic is required.")
+    files = {p.name: p for p in sorted(DATA_DIR.glob("*"))
+             if p.is_file() and not p.is_symlink() and p.suffix.lower() in (".txt", ".pdf")}
+    choices = list(files) + ["Upload a file"]
+    source = st.selectbox("Study material", choices,
+                          index=choices.index("ml_notes.txt") if "ml_notes.txt" in files else 0)
+    try:
+        if source in files:
+            name, raw = source, files[source].read_bytes()
+        else:
+            upload = st.file_uploader("Choose a file", type=["pdf", "txt"])
+            if upload is None:
+                return
+            name, raw = upload.name, upload.getvalue()
+        pages = extract_notes(name, raw)
+    except NotesError as error:
+        st.warning(str(error))
+        return
+    except UnicodeDecodeError:
+        st.error("Save your text file as UTF-8 and upload it again.")
+        return
+    except Exception:
+        st.error("Could not read this document. Check the file format and permissions.")
+        return
+
+    count = sum(bool(page) for page in pages)
+    st.caption(f"{count} readable page(s) · {sum(map(len, pages)):,} characters")
+    if count != len(pages):
+        st.warning(f"Skipping {len(pages)-count} pages with no extracted text.")
+    method = "Stuff"
+    if count > 1:
+        method = st.radio("Summarisation method", ["Map-Reduce", "Stuff"], horizontal=True)
+    digest = hashlib.sha256(raw).hexdigest()
+    key = (digest, method)
+    if method == "Stuff":
+        st.caption("Stuff sends the full text in one request. Best for short notes.")
+    else:
+        st.caption("Map-Reduce summarises each page, then combines the results. "
+                   "Completed pages are kept in this session for retries.")
+    st.caption("Generating a summary sends text to your configured model provider. "
+               "With Groq, text leaves your computer. Use only material you can share.")
+    if st.button("Generate summary", type="primary", key="generate_notes"):
+        state.notes_result = None
+        try:
+            with st.spinner("Preparing five revision points…"):
+                state.notes_result = generate_notes(pages, method, key)
+        except NotesError as error:
+            st.warning(str(error))
+        except Exception as error:
+            if getattr(error, "status_code", None) == 429:
+                st.warning("Rate limit reached. Wait, then click Generate summary again.")
+            else:
+                st.error(f"Summary failed ({type(error).__name__}). Check the model connection "
+                         "and input size. Try shorter notes or Map-Reduce for a long PDF.")
+    result = state.notes_result
+    if not result or result["key"] != key:
+        return
+    with st.container(border=True):
+        st.markdown("### Five revision points")
+        # Plain text prevents uploaded content from injecting Markdown images.
+        text = result["text"]
+        for point in text.splitlines():
+            st.text("• " + point[2:].replace("**", ""))
+        a, b, c = st.columns(3)
+        a.metric("Input characters", f"{result['size']:,}")
+        b.metric("Summary characters", f"{len(text):,}")
+        c.metric("Time this run", f"{result['seconds']:.1f} s")
+        change = (1 - len(text) / result["size"]) * 100
+        st.caption(f"{method} · Character reduction {change:.1f}% · "
+                   f"{result['reused']} page summaries reused. Check details against the source.")
+        st.download_button("Download summary (.txt)",
+                           data=f"{name}\n{method}\n\n{text}\n".encode("utf-8"),
+                           file_name="StudyBuddy-summary.txt", mime="text/plain")
+
+
+st.session_state.setdefault("notes_open", False)
+st.session_state.setdefault("notes_work", {})
+st.session_state.setdefault("notes_result", None)
+
+
 # Sidebar
 
 with st.sidebar:
@@ -274,6 +438,7 @@ with st.sidebar:
                         "level": level.lower()
                     })
 
+                    st.session_state.notes_open = False
                     st.session_state.explanation = {
                         "topic": topic,
                         "level": level,
@@ -306,6 +471,7 @@ with st.sidebar:
                 try:
                     result = make_flashcards(topic)
 
+                    st.session_state.notes_open = False
                     st.session_state.flashcards = result
                     st.session_state.explanation = None
                     st.session_state.quiz = None          
@@ -333,6 +499,7 @@ with st.sidebar:
                 try:
                     result = make_quiz(topic)
 
+                    st.session_state.notes_open = False
                     st.session_state.quiz = result
                     st.session_state.quiz_answers = None
                     st.session_state.quiz_attempt += 1
@@ -348,6 +515,8 @@ with st.sidebar:
 
         else:
             st.warning("Please enter a topic.")
+
+    st.button("📄 Summarise My Notes", width="stretch", on_click=open_notes)
 
     st.divider()
 
@@ -365,6 +534,14 @@ with st.sidebar:
         st.session_state.quiz = None
         st.session_state.quiz_answers = None
 
+
+        st.session_state.notes_open = False
+        st.session_state.notes_work = {}
+        st.session_state.notes_result = None
+
+if st.session_state.notes_open:
+    notes_panel()
+    st.divider()
 
 # Display generated explanation
 

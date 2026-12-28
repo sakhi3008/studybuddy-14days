@@ -1,0 +1,8 @@
+ml_introduction.pdf
+Map-Reduce
+
+- Halley’s 1693 life table used recorded births and deaths to estimate a population of ~34,000, price life annuities, and show that past patterns can predict future outcomes—starting actuarial science.
+- McCulloch & Pitts defined artificial neurons; Rosenblatt’s 1957 Perceptron learned by adjusting weights, proved a mistake‑bound theorem, and introduced the idea that a model fitting training data can generalize to new data.
+- AI moved from symbolic logic to data‑driven learning: benchmarks such as TIMIT and ImageNet, open datasets (UCI repository), and deep‑learning models turned AI into a community focused on data, compute, and rigorous evaluation.
+- Decision‑making under uncertainty uses dynamic programming (Bellman) and reinforcement learning (bandit methods) to balance exploration and exploitation, while causal inference estimates the effect of actions from observational data.
+- From 17th‑century life tables to 20th‑century cybernetics (Wiener, Shannon) to today’s AI, each era built on probability, control, and computation, laying the groundwork for modern machine‑learning techniques.

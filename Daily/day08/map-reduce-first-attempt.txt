@@ -1,0 +1,51 @@
+============================================================
+EXPERIMENT 6 - MAP-REDUCE SUMMARISATION
+============================================================
+Source: data/ml_introduction.pdf
+Total PDF Pages: 12
+Readable Pages: 12
+Original Characters: 27009
+
+============================================================
+STAGE 1 - MAP
+============================================================
+
+Summarising Page 1...
+------------------------------------------------------------
+- Neumann recorded every birth and death in Breslau to test the belief that certain ages (e.g., 49, 63, 81) were especially dangerous.  
+- Leibniz sent Neumann’s data to the Royal Society, which then shared it with astronomer Edmund Halley.  
+- Halley processed the numbers and created the first life table (1693), showing how many people were alive at each age and estimating a total population of about 34 000.  
+- Using the table, Halley calculated that roughly 26 % of the population were men aged 18‑56, the typical age range for soldiers.  
+- In 1692, King William III looked for a new financial method to fund the Nine Years War, drawing on such demographic insights.
+
+Summarising Page 2...
+------------------------------------------------------------
+- A **life annuity** pays a fixed yearly amount while the owner is alive; its price varies with the purchaser’s age.  
+- Halley’s **life table** shows the chance that someone of a certain age will die in the next year, allowing him to price annuities by adding up the expected discounted payments over a life.  
+- He realized that future outcomes can be predicted from past patterns, a key idea that later became the basis for decision‑making.  
+- In the 18th century, the rise of life insurance and other policies—spurred by the industrial revolution—led companies and governments to create increasingly complex risk models.  
+- These advances formed the foundation of **actuarial science** and **financial risk assessment**, and paved the way for modern statistics and decision theory in the late 19th and early 20th centuries.
+
+Summarising Page 3...
+------------------------------------------------------------
+- Statisticians used probability to model populations, creating ideas like true/false positives that now form the basis of hypothesis testing and binary classification.  
+- Breakthroughs by Turing, Gödel
+
+Summarising Page 4...
+------------------------------------------------------------
+- In the 1940s researchers formalized artificial neurons (McCulloch & Pitts) and proved that neural networks can compute any function; Hebb later suggested that networks learn by building internal representations of concepts.  
+- By the mid‑1950s progress slowed until Frank Rosenblatt created the Perceptron, a machine that read 20 × 20‑pixel images with 400 sensors and sorted them into two classes.  
+- The Perceptron computes a linear function of the pixel inputs; it learns by locally adjusting its weights whenever it misclassifies an image.  
+- Rosenblatt proved that if a set of images can be perfectly separated by a linear boundary, the Perceptron will make only a finite number of mistakes before it always classifies correctly.  
+- The 1957 Perceptron, funded by the U.S. Navy, sparked renewed interest in neural‑network research during the 1960s, leading scientists to experiment with different features and to move from simple linear models to more complex Perceptron architectures.
+
+Summarising Page 5...
+------------------------------------------------------------
+- The Perceptron, an early neural‑network model, has a **mistake‑bound theorem** that limits how many errors it can make on any linearly separable data set.  
+- A second theorem shows that if the Perceptron fits the training data, it will also correctly classify new examples drawn from the **same distribution**—the core idea of **generalization**.  
+- These results helped form the field of **pattern recognition** (now called supervised learning), which uses methods such as nearest‑neighbor and density estimation.  
+- The Perceptron is now understood as an instance of **stochastic gradient descent**, and stochastic gradient remains the main optimization technique in modern machine learning.  
+- In supervised learning, a model is **trained** on labeled data and then **tested** on fresh data from the same generating process; explaining why this generalization works has been a central research focus.
+
+Summarising Page 6...
+------------------------------------------------------------

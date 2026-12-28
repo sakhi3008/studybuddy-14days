@@ -1,0 +1,133 @@
+STUDYBUDDY | DAY 08 | DOCUMENT SUMMARISATION
+28 December 2026
+
+Reconstructed from the terminal output shared during Day 08. These are
+historical results, with headings and spacing edited for readability.
+Running the export script does not run the model or measure new timings.
+
+01 | TOKEN LIMIT BEFORE THE FIX
+============================================================
+Source: data/ml_introduction.pdf, page 6 of 12
+Extracted characters: 2747
+Completion limit: 1024 tokens
+
+The original Map run stopped with this error:
+ValueError: Empty summary for page 6
+
+A separate diagnostic call returned the following partial response:
+- After a decade of perceptron work, researchers like McCarthy, Minsky, Newell, and Simon launched **artificial intelligence (AI)**, favoring symbolic logic over numeric pattern fitting.
+- AI became the main academic field for machine cognition, while **pattern recognition and neural-network research** continued largely outside AI, with many journals thriving in the 1970s.
+- AI produced **expert systems**—hard-coded, rule-based models that had industrial impact but could not adapt, prompting a new sub-community that began with the 1981 International Workshop on Machine Learning.
+- In the
+
+Finish reason: length
+Prompt tokens: 769
+Completion tokens: 1024
+Reasoning tokens: 888
+Non-reasoning completion tokens (calculated): 136
+Total tokens: 1793
+Prompt time: 0.041524769 seconds
+Completion time: 1.043334809 seconds
+Queue time: 0.27552387 seconds
+API total time: 1.084859578 seconds
+
+Observation: The diagnostic call hit the token limit after three complete
+bullets and part of a fourth. The original empty response did not retain
+its finish reason. The diagnostic shows a plausible cause for that failure.
+
+02 | TOKEN LIMIT AFTER THE FIX
+============================================================
+Source: data/ml_introduction.pdf, page 6 of 12
+Extracted characters: 2747
+Completion limit: 4096 tokens
+
+I made max_tokens configurable in get_llm(), kept the default at 1024
+and requested 4096 for document summarisation and the diagnostic test.
+
+Generated response:
+- After a decade of perceptron research, McCarthy, Minsky, Newell, and Simon launched **artificial intelligence (AI)**, shifting focus from numeric pattern fitting to symbolic logic and formal languages.
+- AI became the main academic field for studying machine cognition, while **pattern recognition** and neural-network work continued largely outside AI, with many journals flourishing in the 1970s.
+- AI produced **expert systems**—hard-coded, rule-based models that worked well industrially but could not adapt, prompting a learning sub-community that began with the 1981 International Workshop on Machine Learning.
+- By the late 1980s, machine learning started to resemble pattern recognition again, aided by personal computers, email, and internet file transfer that let researchers share code and data.
+- Researchers realized the need for rigorous evaluation, leading to the first widely used benchmarks and the creation of the **UCI machine-learning repository** by graduate student David Aha, which made several datasets available via FTP.
+
+Finish reason: stop
+Prompt tokens: 769
+Completion tokens: 1502
+Reasoning tokens: 1282
+Non-reasoning completion tokens (calculated): 220
+Total tokens: 2271
+Prompt time: 0.04419079 seconds
+Completion time: 1.565465413 seconds
+Queue time: 0.153752219 seconds
+API total time: 1.6096562030000001 seconds
+
+Observation: All five bullets were complete. The model used 1502 of
+the 4096 available completion tokens. A normal stop confirms the response
+ended normally. Factual accuracy still needs separate review.
+
+03 | MAP-REDUCE RETRY AND CHECKPOINT RECOVERY
+============================================================
+Command used during the experiment: python -m studybuddy.day08_map_reduce
+
+Page 1 | first attempt | saved
+Page 2 | first attempt | saved
+Page 3 | attempt 1/3
+Page 3 | new | saved
+Page 4 | first attempt | saved
+Page 5 | attempt 1/3
+Page 5 | new | saved
+Page 6 | attempt 1/3
+Page 6 | new | saved
+Page 7 | attempt 1/3
+Page 7 | new | saved
+Page 8 | attempt 1/3
+Page 8 | new | saved
+Page 9 | attempt 1/3
+Page 9 | new | saved
+Page 10 | attempt 1/3
+Page 10 | new | saved
+Page 11 | attempt 1/3
+Page 11 | new | saved
+Page 12 | attempt 1/3
+Page 12 | new | saved
+Final summary | attempt 1/3
+Rejected output. Finish reason = length, check five complete bullets.
+Final summary | attempt 2/3
+Final summary | new | saved
+
+Observation: The script reused pages 1, 2 and 4. It regenerated page 3
+because it was incomplete and page 5 because it overstated generalisation.
+The first Reduce response reached the length limit. The second passed
+the format checks without repeating the Map stage.
+9 new page summaries + 2 final attempts = 11 chain invocations this run.
+
+04 | MAP-REDUCE RESULTS
+============================================================
+Source: data/ml_introduction.pdf
+Generated summary from the successful second Reduce attempt:
+
+- Halley's 1693 life table, built from Breslau birth/death data, estimated a population of about 34,000 and showed that roughly 26% were men aged 18-56, informing early actuarial pricing of life annuities and war financing.
+- Halley's life table, though not the first (John Graunt had created one in 1662), introduced the idea that future outcomes can be predicted from past patterns, laying groundwork for actuarial science, statistical risk models, and later decision-making theories.
+- The cybernetics movement (Wiener 1948, Shannon 1948) unified communication, control, and feedback, inspiring artificial neural networks that learn by adjusting weights, leading to the perceptron and later stochastic gradient descent.
+- Pattern-recognition research evolved into supervised learning, with benchmarks like TIMIT and ImageNet enabling progress through larger datasets, more compute, and shared code, while reinforcement learning and dynamic programming addressed sequential decision problems.
+- Modern machine learning still faces fragility to data shifts; causal inference offers a way to estimate action effects from observational data, but requires domain knowledge and cannot replace experimentation.
+
+Recorded metrics from the original run, before text formatting:
+Readable pages: 12/12
+Reused page summaries: 3
+Final summary source: new
+Chain invocations this run (including explicit retries): 11
+Original characters: 27009
+Combined page summary characters: 11074
+Final characters: 1215
+Character reduction: 95.50%
+Script delays this run: 22.00 seconds
+Processing excluding script delays: 131.25 seconds
+Elapsed time this run: 153.26 seconds
+Timing excludes PDF loading and earlier attempts.
+
+Observation: The summary covered the chapter's historical and technical
+themes, although two bullets focused on Halley. The Stuff experiment took
+1.03 seconds on a different, shorter webpage. This PDF run reused three
+summaries, so these times are not a controlled comparison of the methods.

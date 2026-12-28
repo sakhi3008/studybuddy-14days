@@ -8,7 +8,7 @@ from langchain_ollama import ChatOllama
 load_dotenv()
 
 
-def get_llm(temperature=0.3, provider=None, model=None):
+def get_llm(temperature=0.3, provider=None, model=None, max_tokens=1024):
     """Initialize the selected language model."""
 
     provider = provider or os.getenv("LLM_PROVIDER", "groq")
@@ -21,7 +21,7 @@ def get_llm(temperature=0.3, provider=None, model=None):
                 "GROQ_MODEL", "openai/gpt-oss-20b"
             ),
             temperature=temperature,
-            max_tokens=1024
+            max_tokens=max_tokens
         )
 
     elif provider == "ollama":
@@ -31,7 +31,7 @@ def get_llm(temperature=0.3, provider=None, model=None):
                 "OLLAMA_MODEL", "llama3.2:1b"
             ),
             temperature=temperature,
-            num_predict=1024
+            num_predict=max_tokens
         )
 
     else:

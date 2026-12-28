@@ -1,0 +1,110 @@
+EXPERIMENT 6 - MAP-REDUCE
+
+data\ml_introduction.pdf
+
+Page 1 (first attempt)
+- Neumann recorded every birth and death in Breslau to test the belief that certain ages (e.g., 49, 63, 81) were especially dangerous.  
+- Leibniz sent Neumann’s data to the Royal Society, which then shared it with astronomer Edmund Halley.  
+- Halley processed the numbers and created the first life table (1693), showing how many people were alive at each age and estimating a total population of about 34 000.  
+- Using the table, Halley calculated that roughly 26 % of the population were men aged 18‑56, the typical age range for soldiers.  
+- In 1692, King William III looked for a new financial method to fund the Nine Years War, drawing on such demographic insights.
+
+Page 2 (first attempt)
+- A **life annuity** pays a fixed yearly amount while the owner is alive; its price varies with the purchaser’s age.  
+- Halley’s **life table** shows the chance that someone of a certain age will die in the next year, allowing him to price annuities by adding up the expected discounted payments over a life.  
+- He realized that future outcomes can be predicted from past patterns, a key idea that later became the basis for decision‑making.  
+- In the 18th century, the rise of life insurance and other policies—spurred by the industrial revolution—led companies and governments to create increasingly complex risk models.  
+- These advances formed the foundation of **actuarial science** and **financial risk assessment**, and paved the way for modern statistics and decision theory in the late 19th and early 20th centuries.
+
+Page 3 (new)
+- Statisticians expanded the empirical law beyond insurance, modeling populations as probability distributions and developing hypothesis testing and binary classification that use concepts like true positive and false positive.  
+- The computing revolution began with Turing, Gödel, von Neumann and hardware advances, creating computer science and programmable computers that promised new automation.  
+- World War II research funded control systems such as gun directors, target predictors, and radar‑controlled devices, and supported Norbert Wiener’s statistical work on predicting enemy aircraft motion for anti‑aircraft missiles.  
+- In 1948 Wiener published *Cybernetics*, proposing a science that unifies communication, control, and feedback, while Shannon released *A Mathematical Theory of Communication*, both aiming to model information and communication.  
+- The cybernetics vision inspired artificial neural networks, introducing learning and intelligence concepts into computing and sparking the quest for machines that learn from experience.
+
+Page 4 (first attempt)
+- In the 1940s researchers formalized artificial neurons (McCulloch & Pitts) and proved that neural networks can compute any function; Hebb later suggested that networks learn by building internal representations of concepts.  
+- By the mid‑1950s progress slowed until Frank Rosenblatt created the Perceptron, a machine that read 20 × 20‑pixel images with 400 sensors and sorted them into two classes.  
+- The Perceptron computes a linear function of the pixel inputs; it learns by locally adjusting its weights whenever it misclassifies an image.  
+- Rosenblatt proved that if a set of images can be perfectly separated by a linear boundary, the Perceptron will make only a finite number of mistakes before it always classifies correctly.  
+- The 1957 Perceptron, funded by the U.S. Navy, sparked renewed interest in neural‑network research during the 1960s, leading scientists to experiment with different features and to move from simple linear models to more complex Perceptron architectures.
+
+Page 5 (new)
+- The Perceptron algorithm, an early neural network, has a mistake bound that gives an upper limit on the number of mistakes it can make in the worst case when the data can be perfectly separated by a linear boundary.  
+- A theorem shows that if the Perceptron fits the training data, it will also classify unseen examples correctly, provided those examples are drawn from the same distribution as the training data.  
+- The Perceptron is now seen as a stochastic gradient method applied to a suitable objective, and stochastic gradient descent remains the main optimization tool in modern machine learning.  
+- By the late 1960s, these ideas grew into pattern recognition (now called supervised learning), where training fits a model to labeled data and testing evaluates it on new data from the same generating process.  
+- The field also linked classification to optimal decision making under a known probabilistic model (Wald, 1939) and to mathematical optimization techniques such as gradient descent and linear programming.
+
+Page 6 (new)
+- After perceptron research, McCarthy, Minsky, Newell, and Simon launched an AI program that aimed to create human‑like intelligence in a machine using symbolic and logical manipulation instead of numeric pattern fitting.  
+- AI became the main academic field for studying machine cognition, while pattern recognition and neural networks continued largely outside AI, with journals on pattern recognition thriving in the 1970s.  
+- The AI boom produced expert systems—logic‑based, rule‑driven models that had industrial impact but were hard coded and offered little room for adaptation.  
+- Researchers interested in learning formed a subcommunity, holding the first International Workshop on Machine Learning in 1981, and by the late 1980s machine learning resembled pattern recognition again.  
+- The spread of personal computers and the internet allowed researchers to share code and datasets, leading to the need for rigorous benchmarks; the UCI machine learning repository, created by David Aha, made several datasets widely available via FTP.
+
+Page 7 (new)
+- DARPA funded speech‑recognition research that created the TIMIT benchmark, which split data into training and testing sets to evaluate learning algorithms.  
+- The dataset‑as‑benchmark model, exemplified by ImageNet’s 1 million images across 1 000 classes, became central to deep‑learning progress and competitions from 2010‑2017.  
+- Benchmarks give researchers a common problem definition, a minimal code interface, and a way to compare results and share ideas.  
+- Advances in machine learning have been driven mainly by larger datasets, more computing power, and additional publicly available benchmarks and code.  
+- The current AI narrative focuses on pattern‑classification methods, moving away from symbolic reasoning, and has attracted significant commercial competition.
+
+Page 8 (new)
+- Unknown outcomes often follow patterns found in past observations, but turning predictions into successful actions is a delicate task.  
+- Experimentation is one way to determine the effect of an action, but modeling the environment lets us predict how actions change state and affect utility, treating some variables explicitly and others as exogenous noise.  
+- Dynamic programming, formulated by Bellman in 1954, solves sequential decision problems by optimizing at each time step, enabling optimal plans even under stochastic uncertainty.  
+- Reinforcement learning, originally inspired by neuroscience, was later recognized as an approximation scheme for dynamic programming, and has driven advances in game playing and robotic manipulation.  
+- These techniques have been used in aerospace, infrastructure planning, supply chain management, and SpaceX rocket landings, illustrating their lasting importance in real‑world decision making.
+
+Page 9 (new)
+- In reinforcement learning, agents must balance exploration (trying new actions to learn their payoff) with exploitation (choosing known good actions), a tradeoff that is non‑trivial even when actions do not change the state.  
+- Although the optimal balance can be computed by dynamic programming in theory, bandit‑optimization techniques are more commonly used because they are simple and effective for balancing exploration and exploitation.  
+- Causal inference lets us estimate the effect of hypothetical actions from observational data, and many researchers hope it will make machine‑learning models more robust to changes in data, but it is not a panacea and requires substantive domain knowledge that cannot be verified from data alone.  
+- Current state‑of‑the‑art predictive models remain surprisingly fragile to small natural variations in the data‑generating process, which is why tools from causality are seen as promising for improving performance under changing conditions.  
+- Historical notes: Halley’s life table, often called a population table, was not the first; John Graunt created the first life table in 1662 and is considered the founder of demography and an early epidemiologist, with his work more detailed than Halley’s.
+
+Page 10 (new)
+- Mortality records in London did not list ages, making life‑table work hard; mathematician de Moivre improved Halley’s life table in 1725 and, in 1738, introduced a normal‑distribution approximation to the binomial, the first central‑limit theorem.  
+- Halley’s era coincides with the rise of probability; Hacking’s book (Ch 12, 13.4) gives context, while Mindell’s text covers feedback, control, and computing before cybernetics, and Kline and Heims describe the cybernetics era; Beniger links control, communication, and technology to the modern information society.  
+- The 1988 edition of *Perceptrons* by Minsky and Papert offers a historical perspective, and its 2017 reprint adds commentary by Léon Bottou.  
+- The first International Workshop on Machine Learning was compiled in an edited volume; Langley’s article explains 1980s evaluation issues that spurred better metrics and pattern recognition, and DARPA’s speech‑transcription program produced the TIMIT dataset, the first machine‑learning benchmark.  
+- In the 1980s the Parallel Distributed Processing Group (Rummelhart and McClelland) worked on neural networks using the back‑propagation algorithm, and Jordan’s recent article provides insight into the field’s origins and remaining challenges.
+
+Page 11 (new)
+- Early computers were described as learning by doing, showing early ideas of machine intelligence.  
+- Halley's life table was revisited in statistical and legal contexts, highlighting its historical importance.  
+- Philosophical studies explored the origins of probability, induction, and statistical inference.  
+- Works on cybernetics trace the development of feedback, control, and the information age.  
+- Foundational texts in machine learning and natural language technology outline the evolution of AI methods.
+
+Page 12 (new)
+- James L. McClelland, David E. Rumelhart, and the PDP Research Group authored a 1986 paper titled “Parallel distributed processing” in *Explorations in the Microstructure of Cognition*, volume 2, pages 216–271.  
+- The 1986 paper focuses on parallel distributed processing as a way to explore the microstructure of cognition.  
+- Michael I. Jordan authored a 2019 article titled “Artificial intelligence—the revolution hasn’t happened yet” in *Harvard Data Science Review*, volume 1, issue 1.  
+- The 2019 article discusses the state of artificial intelligence and argues that the revolution has not yet occurred.  
+- The document includes a reference number 12.
+
+FINAL CONSOLIDATED SUMMARY
+
+- Halley's 1693 life table, built from Breslau birth/death data, estimated a population of about 34 000 and showed that roughly 26 % were men aged 18‑56, informing early actuarial pricing of life annuities and war financing.  
+- Halley's life table, though not the first (John Graunt had created one in 1662), introduced the idea that future outcomes can be predicted from past patterns, laying groundwork for actuarial science, statistical risk models, and later decision‑making theories.  
+- The cybernetics movement (Wiener 1948, Shannon 1948) unified communication, control, and feedback, inspiring artificial neural networks that learn by adjusting weights, leading to the perceptron and later stochastic gradient descent.  
+- Pattern‑recognition research evolved into supervised learning, with benchmarks like TIMIT and ImageNet enabling progress through larger datasets, more compute, and shared code, while reinforcement learning and dynamic programming addressed sequential decision problems.  
+- Modern machine learning still faces fragility to data shifts; causal inference offers a way to estimate action effects from observational data, but requires domain knowledge and cannot replace experimentation.
+
+PERFORMANCE METRICS
+
+Readable pages: 12/12
+Reused page summaries: 3
+Final summary source: new
+Chain invocations this run (including explicit retries): 11
+Original characters: 27009
+Combined page summary characters: 11074
+Final characters: 1215
+Character reduction: 95.50%
+Script delays this run: 22.00 seconds
+Processing excluding script delays: 131.25 seconds
+Elapsed time this run: 153.26 seconds
+Timing excludes PDF loading and earlier attempts.

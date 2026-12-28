@@ -1,0 +1,8 @@
+ml_notes.txt
+Stuff
+
+- Machine Learning teaches computers to learn patterns from data so they can predict or decide on new inputs.
+- It comes in three main flavors: supervised (labelled data, e.g., spam detection), unsupervised (unlabelled data, e.g., clustering), and reinforcement (learning through rewards, e.g., game agents).
+- Data is divided into training (to learn patterns), validation (to choose models and tune hyper‑parameters), and testing (to assess final performance on unseen data).
+- Overfitting occurs when a model performs well on training but poorly on new data; it can be reduced with regularization, simpler models, or more representative data. Underfitting is the opposite, where the model fails to capture important patterns and performs poorly on both sets.
+- Typical algorithms are linear/logistic regression, decision trees, random forests, K‑means, SVM, and gradient boosting; evaluation uses accuracy, precision, recall, F1 for classification and MAE, MSE, RMSE, R² for regression, following a workflow of problem definition, data collection, splitting, preprocessing, training, validation, evaluation, deployment, and monitoring.
