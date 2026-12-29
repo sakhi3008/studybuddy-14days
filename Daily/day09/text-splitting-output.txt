@@ -1,0 +1,59 @@
+﻿============================================================
+EXPERIMENT 1 - TEXT SPLITTING
+============================================================
+Total Documents: 13
+Original Characters: 28868
+Total Chunks: 40
+
+============================================================
+CHUNK 1
+============================================================
+Characters: 964
+Source: data\ml_introduction.pdf
+Page: 1
+
+Content:
+------------------------------------------------------------
+1
+Introduction
+ΓÇ£Reflections on life and death of those who in Breslau lived and diedΓÇ¥
+is the title of a manuscript that Protestant pastor Caspar Neumann sent to
+mathematician Gottfried Wilhelm Leibniz in the late 17th century. Neumann
+had spent years keeping track of births and deaths in his Polish hometown
+now called Wroc┼éaw. Unlike sprawling cities like London or Paris, Breslau
+had a rather small and stable population with limited migration in and out.
+The parishes in town took due record of the newly born and deceased.
+NeumannΓÇÖs goal was to find patterns in the occurrence of births and
+deaths. He thereby sought to dispel a persisting superstition that ascribed
+critical importance to certain climacteric years of age. Some believed it was
+age 63, others held it was either the 49th or the 81st year, that particularly
+critical events threatened to end the journey of life. Neumann recognized
+that his data defied the existence of such climacteric years.
+
+============================================================
+CHUNK 2
+============================================================
+Characters: 998
+Source: data\ml_introduction.pdf
+Page: 1
+
+Content:
+------------------------------------------------------------
+critical events threatened to end the journey of life. Neumann recognized
+that his data defied the existence of such climacteric years.
+Leibniz must have informed the Royal Society of NeumannΓÇÖs work. In
+turn, the Society invited Neumann in 1691 to provide the Society with
+the data he had collected. It was through the Royal Society that British
+astronomer Edmund Halley became aware of NeumannΓÇÖs work. A friend
+of Isaac NewtonΓÇÖs, Halley had spent years predicting the trajectories of
+celestial bodies, but not those of human lives.
+After a few weeks of processing the raw data through smoothing and
+interpolation, it was in the Spring of 1693 that Halley arrived at what
+became known as HalleyΓÇÖs life table.
+At the outset, HalleyΓÇÖs table displayed for each year of age, the number
+of people of that age alive in Breslau at the time. Halley estimated that a
+total of approximately 34000 people were alive, of which approximately
+1000 were between the ages zero and one, 855 were between age one and
+
+============================================================
+Text splitting completed successfully.
