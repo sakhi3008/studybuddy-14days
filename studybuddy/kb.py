@@ -3,6 +3,9 @@ from functools import lru_cache
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_chroma import Chroma
+
+from studybuddy.loaders import load_all
 
 
 # Knowledge base configuration
@@ -11,7 +14,8 @@ CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
 
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-
+COLLECTION_NAME = "studybuddy"
+PERSIST_DIRECTORY = "./chroma_db"
 
 # Split documents into smaller chunks
 
@@ -56,12 +60,109 @@ def get_embeddings() -> HuggingFaceEmbeddings:
         }
     )
 
+# Build a persistent vector database
+
+def build_index() -> Chroma:
+
+    """
+    Create or load the StudyBuddy vector store.
+
+    Add documents only when the collection is empty
+    to prevent duplicate indexing.
+    """
+
+    # Initialise ChromaDB
+    store = Chroma(
+        collection_name=COLLECTION_NAME,
+        embedding_function=get_embeddings(),
+        persist_directory=PERSIST_DIRECTORY
+    )
+
+    # Check whether documents already exist
+    existing = store.get(
+        limit=1,
+        include=[]
+    )
+
+    if not existing["ids"]:
+
+        print("Vector store is empty.")
+        print("Creating a new index...")
+
+        # Load documents
+        documents = load_all("data")
+
+        if not documents:
+            raise ValueError("No documents found.")
+
+        # Split documents
+        chunks = split_docs(documents)
+
+        if not chunks:
+            raise ValueError("No readable chunks found.")
+
+        print(f"Documents loaded: {len(documents)}")
+        print(f"Chunks generated: {len(chunks)}")
+
+        # Generate and store embeddings
+        store.add_documents(chunks)
+
+        print("Documents indexed successfully.")
+
+    else:
+
+        print("Existing vector store found.")
+        print("Reusing previously stored embeddings.")
+        print("Duplicate indexing skipped.")
+
+    return store
+
+
+# Create a document retriever
+
+def get_retriever(
+    k: int = 4,
+    search_type: str = "similarity",
+    store: Chroma | None = None
+):
+
+    """
+    Create a retriever using the persistent
+    StudyBuddy vector database.
+
+    Supports similarity search and MMR search.
+    """
+
+    if k < 1:
+        raise ValueError("k must be at least 1.")
+
+    if search_type not in ("similarity", "mmr"):
+        raise ValueError(
+            "Search type must be similarity or mmr."
+        )
+
+    # Reuse the supplied store or open the existing index
+    if store is None:
+        store = build_index()
+
+    # Configure retrieval
+    search_kwargs = {"k": k}
+
+    if search_type == "mmr":
+        search_kwargs["fetch_k"] = max(20, k)
+        search_kwargs["lambda_mult"] = 0.5
+
+    retriever = store.as_retriever(
+        search_type=search_type,
+        search_kwargs=search_kwargs
+    )
+
+    return retriever
+
 
 # Test the knowledge base module
 
 if __name__ == "__main__":
-
-    from studybuddy.loaders import load_all
 
     print("=" * 65)
     print("STUDYBUDDY - KNOWLEDGE BASE VERIFICATION")

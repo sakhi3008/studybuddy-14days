@@ -11,3 +11,5 @@ langchain-text-splitters
 langchain-huggingface
 sentence-transformers
 numpy
+langchain-chroma==1.2.0
+chromadb==1.5.9

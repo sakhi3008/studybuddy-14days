@@ -3,6 +3,7 @@
 
 # Virtual environments
 .venv/
+.venv312/
 venv/
 
 # Python cache files
