@@ -522,10 +522,15 @@ with st.sidebar:
 
     st.subheader("💬 Conversation")
 
-    if st.button("Clear Chat", width="stretch"):
+    mode = st.radio("Chat mode", ["AI Tutor", "Ask My Notes"], key="chat_mode")
+    st.session_state.setdefault("notes_chat", [])
 
-        st.session_state.chat_history = initialize_history()
-        st.session_state.display_messages = []
+    if st.button("Clear Chat", width="stretch"):
+        if mode == "Ask My Notes":
+            st.session_state.notes_chat = []
+        else:
+            st.session_state.chat_history = initialize_history()
+            st.session_state.display_messages = []
 
     if st.button("Clear Study Materials", width="stretch"):
 
@@ -737,6 +742,49 @@ if st.session_state.quiz is not None:
             st.rerun()
 
     st.divider()
+
+
+# Day 11: keep document questions separate from the general tutor.
+if mode == "Ask My Notes":
+    st.subheader("📚 Ask My Notes")
+    st.caption(
+        "Searches the saved StudyBuddy index. Uploads in Summarise My Notes "
+        "are separate. Ask each question in full. Your configured model "
+        "receives the question and retrieved text."
+    )
+
+    def display_notes_answer(result):
+        st.markdown(result["answer"])
+        if result["sources"]:
+            with st.expander("View cited sources"):
+                for item in result["sources"]:
+                    st.text(f"[{item['id']}] {item['label']}")
+                    st.text(item["passage"])
+
+    if not st.session_state.notes_chat:
+        st.info("Try asking how a perceptron learns from its mistakes.")
+    for question, result in st.session_state.notes_chat:
+        with st.chat_message("user"):
+            st.markdown(question)
+        with st.chat_message("assistant"):
+            display_notes_answer(result)
+
+    question = st.chat_input("Ask a question about your indexed notes...", key="rag_input")
+    if question and question.strip():
+        with st.chat_message("user"):
+            st.markdown(question)
+        with st.chat_message("assistant"):
+            try:
+                with st.spinner("Searching your notes..."):
+                    from studybuddy.rag import rag_chain
+                    result = rag_chain.invoke(question.strip())
+            except Exception as error:
+                st.error(f"Unable to verify an answer ({type(error).__name__}). "
+                         "Please retry or check the terminal test.")
+            else:
+                st.session_state.notes_chat.append((question, result))
+                display_notes_answer(result)
+    st.stop()
 
 
 # Chat interface
