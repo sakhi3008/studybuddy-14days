@@ -84,7 +84,7 @@ studybuddy-14days/
 | [Day 09](Daily/day09/day09.md) | Text Splitting & Embeddings | ✅ Completed |
 | [Day 10](Daily/day10/day10.md) | Vector Stores & Retrievers | ✅ Completed |
 | [Day 11](Daily/day11/day11.md) | RAG Chatbot with Sources — StudyBuddy v0.2 | ✅ Completed |
-| Day 12 | Introduction to n8n | ⏳ Upcoming |
+| [Day 12](Daily/day12/day12.md) | Introduction to n8n & AI Workflow Automation | ✅ Completed |
 | Day 13 | Building an AI Agent | ⏳ Upcoming |
 | Day 14 | Production-Grade RAG with NVIDIA NIM | ⏳ Upcoming |
 
