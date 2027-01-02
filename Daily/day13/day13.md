@@ -83,3 +83,23 @@ I exported the workflow through the workflow menu and saved it as `n8n/day13-stu
 - **Check extra facts.** I compared the generated conference number with the original paper. The [results](day13-results.md) record the correction.
 - **Memory has limits.** I tested recall within one session. I did not test retention after a restart.
 - **Protect credentials.** Review exported JSON and screenshots before sharing. Keep secret keys out of Git and reconnect credentials when importing the workflow elsewhere.
+
+
+### Securing n8n Workflow Exports
+
+Exported n8n workflows can contain internal identifiers
+and credential references.
+
+Before publishing workflows to GitHub, I:
+
+- Created backups outside the repository.
+- Removed credential references and instance identifiers.
+- Removed the Chat Trigger webhook identifier.
+- Checked for common API key and authentication patterns.
+- Verified JSON syntax and node counts after sanitisation.
+- Removed session identifiers from screenshots.
+
+The original workflows remained unchanged inside n8n.
+
+Users importing these workflows must configure their own
+Groq credentials.
