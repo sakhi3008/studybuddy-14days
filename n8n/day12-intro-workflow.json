@@ -1,163 +1,172 @@
 {
-  "name": "StudyBuddy - Automated Revision Notes Generator",
-  "nodes": [
-    {
-      "parameters": {},
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        -464,
-        0
-      ],
-      "id": "86f5faf4-9554-41b9-88ef-9726b15942ba",
-      "name": "When clicking ‘Execute workflow’"
-    },
-    {
-      "parameters": {
-        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Transformer_(deep_learning_architecture)",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "User-Agent",
-              "value": "\tStudyBuddy/0.2 (https://github.com/sakhi3008/studybuddy-14days)"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.5,
-      "position": [
-        -192,
-        0
-      ],
-      "id": "d14f9c20-becd-4ed1-a026-529f99e2d4b9",
-      "name": "HTTP Request"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "d5031061-ab6f-4ec3-8000-96a322677961",
-              "name": "title",
-              "value": "={{ $json.title }}",
-              "type": "string"
-            },
-            {
-              "id": "149b7eca-17d6-4712-9e30-3335006d6fc6",
-              "name": "extract",
-              "value": "={{ $json.extract }}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.5,
-      "position": [
-        48,
-        0
-      ],
-      "id": "b015c462-acfc-4bbc-9c23-995d162207bc",
-      "name": "Edit Fields"
-    },
-    {
-      "parameters": {
-        "promptType": "define",
-        "text": "=You are StudyBuddy, a helpful Machine Learning tutor.\n\nYour task is to convert the following study material\ninto exactly three concise revision points.\n\nInstructions:\n- Use simple, beginner-friendly language.\n- Cover the most important concepts.\n- Use only the information provided in the source.\n- Do not introduce unsupported facts.\n- Keep each bullet point under 30 words.\n- Return exactly three bullet points.\n- Do not include an introduction or conclusion.\n\nTopic: {{ $json.title }}\n\nStudy Material:\n{{ $json.extract }}",
-        "batching": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.chainLlm",
-      "typeVersion": 1.9,
-      "position": [
-        288,
-        0
-      ],
-      "id": "c8871363-3f33-412a-8ad6-f06405c489e8",
-      "name": "Basic LLM Chain"
-    },
-    {
-      "parameters": {
-        "model": "openai/gpt-oss-20b",
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
-      "typeVersion": 1,
-      "position": [
-        503.9453125,
-        208
-      ],
-      "id": "183b4e5e-acc3-43b1-a327-edb236d7e971",
-      "name": "Groq Chat Model",
-      "credentials": {
-        "groqApi": {
-          "id": "VbI6uCxfrEhZWRUK",
-          "name": "Groq account"
-        }
-      }
-    }
-  ],
-  "pinData": {},
-  "connections": {
-    "When clicking ‘Execute workflow’": {
-      "main": [
-        [
-          {
-            "node": "HTTP Request",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "HTTP Request": {
-      "main": [
-        [
-          {
-            "node": "Edit Fields",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Edit Fields": {
-      "main": [
-        [
-          {
-            "node": "Basic LLM Chain",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Groq Chat Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Basic LLM Chain",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  },
-  "active": false,
-  "settings": {
-    "executionOrder": "v1",
-    "binaryMode": "separate"
-  },
-  "versionId": "def52875-2e58-46bf-bc8b-6b058a909739",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "ffbd185d2f328a2bfbb44007da1ab7cd292b856ba0495b019694f4513ea79e3b"
-  },
-  "nodeGroups": [],
-  "id": "cEoGlTfvthAUzBLr",
-  "tags": []
+    "name":  "StudyBuddy - Automated Revision Notes Generator",
+    "nodes":  [
+                  {
+                      "parameters":  {
+
+                                     },
+                      "type":  "n8n-nodes-base.manualTrigger",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -464,
+                                       0
+                                   ],
+                      "id":  "86f5faf4-9554-41b9-88ef-9726b15942ba",
+                      "name":  "When clicking ‘Execute workflow’"
+                  },
+                  {
+                      "parameters":  {
+                                         "url":  "https://en.wikipedia.org/api/rest_v1/page/summary/Transformer_(deep_learning_architecture)",
+                                         "sendHeaders":  true,
+                                         "headerParameters":  {
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "User-Agent",
+                                                                                         "value":  "\tStudyBuddy/0.2 (https://github.com/sakhi3008/studybuddy-14days)"
+                                                                                     }
+                                                                                 ]
+                                                              },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       -192,
+                                       0
+                                   ],
+                      "id":  "d14f9c20-becd-4ed1-a026-529f99e2d4b9",
+                      "name":  "HTTP Request"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "d5031061-ab6f-4ec3-8000-96a322677961",
+                                                                                     "name":  "title",
+                                                                                     "value":  "={{ $json.title }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "149b7eca-17d6-4712-9e30-3335006d6fc6",
+                                                                                     "name":  "extract",
+                                                                                     "value":  "={{ $json.extract }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       48,
+                                       0
+                                   ],
+                      "id":  "b015c462-acfc-4bbc-9c23-995d162207bc",
+                      "name":  "Edit Fields"
+                  },
+                  {
+                      "parameters":  {
+                                         "promptType":  "define",
+                                         "text":  "=You are StudyBuddy, a helpful Machine Learning tutor.\n\nYour task is to convert the following study material\ninto exactly three concise revision points.\n\nInstructions:\n- Use simple, beginner-friendly language.\n- Cover the most important concepts.\n- Use only the information provided in the source.\n- Do not introduce unsupported facts.\n- Keep each bullet point under 30 words.\n- Return exactly three bullet points.\n- Do not include an introduction or conclusion.\n\nTopic: {{ $json.title }}\n\nStudy Material:\n{{ $json.extract }}",
+                                         "batching":  {
+
+                                                      }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.chainLlm",
+                      "typeVersion":  1.9,
+                      "position":  [
+                                       288,
+                                       0
+                                   ],
+                      "id":  "c8871363-3f33-412a-8ad6-f06405c489e8",
+                      "name":  "Basic LLM Chain"
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  "openai/gpt-oss-20b",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatGroq",
+                      "typeVersion":  1,
+                      "position":  [
+                                       503.9453125,
+                                       208
+                                   ],
+                      "id":  "183b4e5e-acc3-43b1-a327-edb236d7e971",
+                      "name":  "Groq Chat Model"
+                  }
+              ],
+    "pinData":  {
+
+                },
+    "connections":  {
+                        "When clicking ‘Execute workflow’":  {
+                                                                 "main":  [
+                                                                              [
+                                                                                  {
+                                                                                      "node":  "HTTP Request",
+                                                                                      "type":  "main",
+                                                                                      "index":  0
+                                                                                  }
+                                                                              ]
+                                                                          ]
+                                                             },
+                        "HTTP Request":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Edit Fields",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "Edit Fields":  {
+                                            "main":  [
+                                                         [
+                                                             {
+                                                                 "node":  "Basic LLM Chain",
+                                                                 "type":  "main",
+                                                                 "index":  0
+                                                             }
+                                                         ]
+                                                     ]
+                                        },
+                        "Groq Chat Model":  {
+                                                "ai_languageModel":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "Basic LLM Chain",
+                                                                                 "type":  "ai_languageModel",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                            }
+                    },
+    "active":  false,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 },
+    "versionId":  "def52875-2e58-46bf-bc8b-6b058a909739",
+    "meta":  {
+                 "templateCredsSetupCompleted":  true
+             },
+    "nodeGroups":  [
+
+                   ],
+    "id":  "cEoGlTfvthAUzBLr",
+    "tags":  [
+
+             ]
 }

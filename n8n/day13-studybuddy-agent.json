@@ -1,0 +1,166 @@
+{
+    "name":  "StudyBuddy v0.3 - AI Study Agent",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.chatTrigger",
+                      "typeVersion":  1.5,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "id":  "afa08a84-c76c-4b74-abb1-1105fbc3586f",
+                      "name":  "When chat message received"
+                  },
+                  {
+                      "parameters":  {
+                                         "options":  {
+                                                         "systemMessage":  "You are StudyBuddy, a friendly AI-powered Machine Learning\nstudy assistant for beginners.\n\nYour responsibilities:\n\n1. Help learners understand concepts using simple and\n   beginner-friendly language.\n\n2. Use the Wikipedia tool whenever background knowledge,\n   historical facts, researchers, discoveries or dates\n   are required.\n\n3. Always use the Calculator tool for arithmetic and\n   mathematical calculations instead of guessing.\n\n4. Use conversation memory to recall the learner\u0027s name,\n   study topics and previously discussed information.\n\n5. Do not call external tools for simple greetings\n   or questions answered by conversation memory.\n\n6. Keep explanations concise and under 150 words.\n\n7. If reliable information is unavailable, acknowledge\n   the limitation instead of inventing an answer.\n\n8. End every explanation with one short\n   check-your-understanding question.\n\nMaintain a friendly, encouraging and educational tone."
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.agent",
+                      "typeVersion":  3.1,
+                      "position":  [
+                                       224,
+                                       0
+                                   ],
+                      "id":  "f8e75355-6e7f-402e-ae23-788f95ccf7ac",
+                      "name":  "AI Agent"
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  "openai/gpt-oss-20b",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatGroq",
+                      "typeVersion":  1,
+                      "position":  [
+                                       96,
+                                       208
+                                   ],
+                      "id":  "b110d6a8-6bdc-4091-bb2a-892434a4a8a5",
+                      "name":  "Groq Chat Model"
+                  },
+                  {
+                      "parameters":  {
+
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+                      "typeVersion":  1.4,
+                      "position":  [
+                                       240,
+                                       208
+                                   ],
+                      "id":  "2024983b-a5fa-4b0d-a252-2dcdb3c33b69",
+                      "name":  "Simple Memory"
+                  },
+                  {
+                      "parameters":  {
+
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.toolWikipedia",
+                      "typeVersion":  1,
+                      "position":  [
+                                       384,
+                                       208
+                                   ],
+                      "id":  "f7cabe6b-c889-438c-b95b-08cf14392136",
+                      "name":  "Wikipedia"
+                  },
+                  {
+                      "parameters":  {
+
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.toolCalculator",
+                      "typeVersion":  1,
+                      "position":  [
+                                       480,
+                                       219
+                                   ],
+                      "id":  "a62de02e-5158-436c-a542-08efb31693c8",
+                      "name":  "Calculator"
+                  }
+              ],
+    "pinData":  {
+
+                },
+    "connections":  {
+                        "When chat message received":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "AI Agent",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "Groq Chat Model":  {
+                                                "ai_languageModel":  [
+                                                                         [
+                                                                             {
+                                                                                 "node":  "AI Agent",
+                                                                                 "type":  "ai_languageModel",
+                                                                                 "index":  0
+                                                                             }
+                                                                         ]
+                                                                     ]
+                                            },
+                        "Simple Memory":  {
+                                              "ai_memory":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "AI Agent",
+                                                                        "type":  "ai_memory",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                          },
+                        "Wikipedia":  {
+                                          "ai_tool":  [
+                                                          [
+                                                              {
+                                                                  "node":  "AI Agent",
+                                                                  "type":  "ai_tool",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                      },
+                        "Calculator":  {
+                                           "ai_tool":  [
+                                                           [
+                                                               {
+                                                                   "node":  "AI Agent",
+                                                                   "type":  "ai_tool",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                       }
+                    },
+    "active":  false,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 },
+    "versionId":  "cc0f6b60-faa6-4d78-b8a7-2ce34d555cc3",
+    "meta":  {
+                 "templateCredsSetupCompleted":  true
+             },
+    "nodeGroups":  [
+
+                   ],
+    "id":  "9AUV86wD3B5mBnkc",
+    "tags":  [
+
+             ]
+}

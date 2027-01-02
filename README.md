@@ -85,7 +85,7 @@ studybuddy-14days/
 | [Day 10](Daily/day10/day10.md) | Vector Stores & Retrievers | ✅ Completed |
 | [Day 11](Daily/day11/day11.md) | RAG Chatbot with Sources — StudyBuddy v0.2 | ✅ Completed |
 | [Day 12](Daily/day12/day12.md) | Introduction to n8n & AI Workflow Automation | ✅ Completed |
-| Day 13 | Building an AI Agent | ⏳ Upcoming |
+| [Day 13](Daily/day13/day13.md) | Building an AI Agent with Memory & Tools — StudyBuddy v0.3 | ✅ Completed |
 | Day 14 | Production-Grade RAG with NVIDIA NIM | ⏳ Upcoming |
 
 ---
@@ -97,6 +97,28 @@ studybuddy-14days/
 ![StudyBuddy Dashboard](Daily/day07/result_images/final-ui/studybuddy-dashboard.png)
 
 [View Application Screenshots and Results](Daily/day07/day07-results.md)
+
+
+### Day 13 — Building an AI Agent with n8n ✅
+
+Built StudyBuddy v0.3, a conversational AI agent capable
+of selecting tools automatically and remembering recent
+interactions.
+
+- Integrated Groq Chat Model (openai/gpt-oss-20b).
+- Configured Simple Memory with a context window of 5.
+- Integrated Wikipedia and Calculator tools.
+- Tested automatic tool selection across four interactions.
+- Analysed query reformulation, tool failures and recovery.
+- Evaluated execution latency, token usage and factual accuracy.
+
+**Key learning:** Use fixed workflows for predictable
+sequences and AI agents when the next action depends
+on the user's request or previous tool results.
+
+[Learning Notes](Daily/day13/day13.md) |
+[Experiment Results](Daily/day13/day13-results.md) |
+[Workflow JSON](n8n/day13-studybuddy-agent.json)
 
 ---
 
