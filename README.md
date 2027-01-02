@@ -99,7 +99,36 @@ studybuddy-14days/
 [View Application Screenshots and Results](Daily/day07/day07-results.md)
 
 
-### Day 13 — Building an AI Agent with n8n ✅
+### 📚 StudyBuddy v0.2 — RAG Chatbot with Sources
+
+StudyBuddy v0.2 introduces Retrieval-Augmented Generation (RAG),
+allowing learners to ask questions directly from their indexed
+study materials.
+
+#### Key Features
+
+- Semantic search using ChromaDB
+- Document-based question answering
+- Source citations with page numbers
+- Expandable supporting references
+- Handling questions outside the knowledge base
+- Separate AI Tutor and Ask My Notes modes
+
+#### 📖 Answer with Source Citations
+
+![RAG Answer](Daily/day11/result_images/rag-answer-with-source.png)
+
+#### 🛡️ Handling Out-of-Scope Questions
+
+![Unknown Question](Daily/day11/result_images/rag-unknown-question.png)
+
+[Learning Notes](Daily/day11/day11.md) |
+[View Application Screenshots and Results](Daily/day11/day11-results.md)
+
+
+### 🤖 StudyBuddy v0.3 — AI Agent with Memory & Tools
+
+![StudyBuddy AI Agent Workflow](Daily/day13/result_images/ai-agent-workflow.png)
 
 Built StudyBuddy v0.3, a conversational AI agent capable
 of selecting tools automatically and remembering recent
